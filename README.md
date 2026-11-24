@@ -1,5 +1,5 @@
 # Projekt-z-webowych
-Projekt na kurs "Projektowanie i implemenacja aplikacji webowych"
+Projekt na kurs "Projektowanie i implementacja aplikacji webowych"
 
 ## Autorzy:
 - Aleksandra Cichecka
