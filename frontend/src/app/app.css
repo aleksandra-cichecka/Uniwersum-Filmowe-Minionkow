@@ -1,0 +1,20 @@
+
+.bg-warning {
+  background-color: #ffd754 !important; 
+}
+
+
+
+#to do rozwijanego menu z filmy i planowane filmy
+
+.nav-item.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute !important;
+  top: 100%; 
+  left: 0;
+  min-width: 200px; 
+  z-index: 1000; 
+}
