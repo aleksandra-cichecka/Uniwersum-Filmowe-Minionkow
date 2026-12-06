@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService } from './services/auth.service';
 
 @Component({
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
@@ -7,21 +8,33 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
+export class App implements OnInit {
+  auth = inject(AuthService);
+  private router = inject(Router);
+
   protected readonly title = signal('projekt');
 
   isFilmyOpen = false;
   isPlanowaneOpen = false;
 
+  ngOnInit() {
+    this.auth.checkAuth().subscribe();
+  }
+
   toggleFilmy() {
     this.isFilmyOpen = !this.isFilmyOpen;
-    this.isPlanowaneOpen = false; 
+    this.isPlanowaneOpen = false;
   }
 
   togglePlanowane() {
     this.isPlanowaneOpen = !this.isPlanowaneOpen;
-    this.isFilmyOpen = false; 
+    this.isFilmyOpen = false;
   }
 
-
+  wyloguj() {
+    this.auth.logout().subscribe(() => {
+      this.isPlanowaneOpen = false;
+      this.router.navigate(['/']);
+    });
+  }
 }
