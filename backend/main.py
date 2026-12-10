@@ -100,7 +100,11 @@ def require_login(user: User | None = Depends(get_user)) -> User:
         )
     return user
 
+<<<<<<< HEAD
 def require_roles(*allowed_roles: str):
+=======
+def require_role(*allowed_roles: str):
+>>>>>>> b5f00eb502dad5e079a24cabb444fb2d688cfe59
     def checker(user: User = Depends(require_login)) -> User:
         if user.role not in allowed_roles:
             raise HTTPException(
@@ -148,6 +152,7 @@ def get_me(user: User = Depends(require_login)):
 
 @app.get("/filmy/dostep", response_model=User)
 def check_filmy_access(
+<<<<<<< HEAD
     user: User = Depends(require_roles("admin", "director", "producer")),
 ):
     return user
@@ -164,16 +169,20 @@ def get_planowane_filmy(_: User = Depends(require_login)):
 def add_film(
     film: FilmCreate,
     _: User = Depends(require_roles("admin", "director", "producer")),
+=======
+    user: User = Depends(require_role("admin", "director", "producer", "actor")),
+>>>>>>> b5f00eb502dad5e079a24cabb444fb2d688cfe59
 ):
-    global nastepne_id
-    nowy = Film(id=nastepne_id, **film.model_dump())
-    filmy_db[nastepne_id] = nowy
-    nastepne_id += 1
-    return nowy
+    return user
 
-@app.delete("/filmy/{film_id}")
-def delete_film(film_id: int, _: User = Depends(require_roles("admin"))):
-    if film_id not in filmy_db:
-        raise HTTPException(status_code=404, detail="Nie znaleziono filmu")
-    del filmy_db[film_id]
-    return {"detail": "Usunięto film"}
+@app.get("/planowane-filmy/dostep", response_model=User)
+def check_planowane_filmy_access(
+    user: User = Depends(require_role("admin", "director")),
+):
+    return user
+
+@app.get("/zgloszenia/dostep", response_model=User)
+def check_zgloszenia_access(
+    user: User = Depends(require_role("admin")),
+):
+    return user
