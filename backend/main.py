@@ -44,8 +44,6 @@ uzytkownicy = {
     "stuart": {"password": "stuart1234", "role": "actor"}
 }
 
-filmy_db: dict[int, Film] = {}
-nastepne_id: int = 1
 
 def create_access_token(username: str, role: str, expires_delta: timedelta | None = None):
     to_encode = {"sub": username, "role": role}
