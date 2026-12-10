@@ -100,11 +100,7 @@ def require_login(user: User | None = Depends(get_user)) -> User:
         )
     return user
 
-<<<<<<< HEAD
-def require_roles(*allowed_roles: str):
-=======
 def require_role(*allowed_roles: str):
->>>>>>> b5f00eb502dad5e079a24cabb444fb2d688cfe59
     def checker(user: User = Depends(require_login)) -> User:
         if user.role not in allowed_roles:
             raise HTTPException(
@@ -152,26 +148,7 @@ def get_me(user: User = Depends(require_login)):
 
 @app.get("/filmy/dostep", response_model=User)
 def check_filmy_access(
-<<<<<<< HEAD
-    user: User = Depends(require_roles("admin", "director", "producer")),
-):
-    return user
-
-@app.get("/filmy", response_model=list[Film])
-def get_filmy():
-    return [f for f in filmy_db.values() if not f.is_planned]
-
-@app.get("/planowane-filmy", response_model=list[Film])
-def get_planowane_filmy(_: User = Depends(require_login)):
-    return [f for f in filmy_db.values() if f.is_planned]
-
-@app.post("/filmy", response_model=Film, status_code=status.HTTP_201_CREATED)
-def add_film(
-    film: FilmCreate,
-    _: User = Depends(require_roles("admin", "director", "producer")),
-=======
-    user: User = Depends(require_role("admin", "director", "producer", "actor")),
->>>>>>> b5f00eb502dad5e079a24cabb444fb2d688cfe59
+    user: User = Depends(require_role("admin", "director", "producer")),
 ):
     return user
 
