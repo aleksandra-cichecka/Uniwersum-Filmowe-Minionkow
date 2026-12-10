@@ -170,3 +170,9 @@ def delete_film(film_id: int, _: User = Depends(require_roles("admin"))):
         raise HTTPException(status_code=404, detail="Nie znaleziono filmu")
     del filmy_db[film_id]
     return {"detail": "Usunięto film"}
+
+@app.get("/zgloszenia/dostep", response_model=User)
+def check_zgloszenia_access(
+    user: User = Depends(require_roles("admin")),
+):
+    return user
