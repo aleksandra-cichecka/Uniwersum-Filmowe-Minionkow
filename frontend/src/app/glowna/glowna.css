@@ -1,0 +1,77 @@
+:host {
+  display: block;
+  --wysokosc: max(600px, calc(100vh - 155px));
+}
+
+/* środek */
+.slajd {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--wysokosc) - 54px); /* 54px to nagłówek "Nasi aktorzy" */
+  padding-bottom: 50px;
+  background: #fff;
+}
+.picsum-img-wrapper { flex: 1; min-height: 0; }
+.picsum-img-wrapper img { width: 100%; height: 100%; object-fit: contain; }
+.opis {
+  background: #ffe44c;
+  padding: 20px;
+  text-align: center;
+  width: 80%;
+  margin: 16px auto 0;
+  border-radius: 10px;
+}
+.opis h3 { margin: 0; color: #333; font-size: 1.5rem; }
+
+
+.reklamy { display: block; border-radius: 10px; overflow: hidden; }
+
+.reklama { display: block; position: relative; height: var(--wysokosc); background: #222; }
+
+.reklama img { width: 100%; height: 100%; object-fit: cover; }
+
+.podpis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px;
+  background: #ffe44c;
+  color: #222;
+  font-weight: bold;
+  text-align: center;
+}
+
+
+.tworcy { display: flex; flex-direction: column; gap: 16px; height: var(--wysokosc); }
+.okienko {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 12px;
+  background: #ffe44c;
+  border-radius: 10px;
+  text-align: center;
+}
+.okienko h3 { font-size: 1.25rem; margin: 0; }
+
+.osoba { display: flex; flex-direction: column; align-items: center; }
+
+.osoba img { width: 9vh; height: 9vh; object-fit: cover; border-radius: 50%; }
+
+
+
+:host ::ng-deep .custom-carousel .carousel-indicators button {
+  background-color: #000 !important;
+  width: 15px !important;
+  height: 15px !important;
+  border-radius: 50% !important;
+}
+:host ::ng-deep .custom-carousel .carousel-indicators button.active {
+  background-color: #ffe44c !important;
+}
+:host ::ng-deep .custom-carousel .carousel-control-prev-icon,
+:host ::ng-deep .custom-carousel .carousel-control-next-icon {
+  filter: invert(1) !important;
+}

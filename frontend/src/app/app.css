@@ -17,4 +17,26 @@
   left: 0;
   min-width: 200px; 
   z-index: 1000; 
+
+  border: 1px solid #e0c200;
+  
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+  padding: 8px 0;
+  min-width: 220px;
+  margin-top: 5px !important;
+  
+}
+
+.nav-link {
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+.custom-hover:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px); 
+}
+
+.active-link {
+  font-weight: 700;
+  border: 2px solid #e0c200;
 }

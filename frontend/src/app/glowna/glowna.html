@@ -1,1 +1,79 @@
-<p>glowna works!</p>
+<h1 class="text-center mb-3">Illumination Entertainment</h1>
+
+<div class="container-fluid">
+  <div class="row g-3">
+
+    
+    <aside class="col-12 col-lg-2">
+      <ngb-carousel class="reklamy" [interval]="7000"
+        [showNavigationArrows]="false" [showNavigationIndicators]="false">
+        @for (film of reklamy; track film.link) {
+          <ng-template ngbSlide>
+            <a class="reklama" [routerLink]="film.link">
+              <img [src]="film.plakat" [alt]="film.tytul">
+              <span class="podpis">{{ film.tytul }}</span>
+            </a>
+          </ng-template>
+        }
+      </ngb-carousel>
+    </aside>
+
+   
+    <main class="col-12 col-lg-8">
+		<h2 class="text-center mb-3">Nasi aktorzy</h2>
+      <ngb-carousel class="custom-carousel">
+        <ng-template ngbSlide>
+          <div class="slajd">
+            <div class="picsum-img-wrapper">
+              <img [src]="images[0]" alt="bob">
+            </div>
+            <div class="opis"><h3>Bob</h3></div>
+          </div>
+        </ng-template>
+
+        <ng-template ngbSlide>
+          <div class="slajd">
+            <div class="picsum-img-wrapper">
+              <img [src]="images[1]" alt="stuart">
+            </div>
+            <div class="opis"><h3>Stuart</h3></div>
+          </div>
+        </ng-template>
+
+        <ng-template ngbSlide>
+          <div class="slajd">
+            <div class="picsum-img-wrapper">
+              <img [src]="images[2]" alt="kevin">
+            </div>
+            <div class="opis"><h3>Kevin</h3></div>
+          </div>
+        </ng-template>
+      </ngb-carousel>
+    </main>
+
+	<aside class="col-12 col-lg-2 tworcy">
+	<section class="okienko">
+		<h3>Reżyserzy</h3>
+		@for (osoba of rezyserzy; track osoba.imie) {
+		<div class="osoba">
+			<img [src]="osoba.zdjecie" [alt]="osoba.imie">
+			<strong>{{ osoba.imie }}</strong>
+			<small>{{ osoba.rola }}</small>
+		</div>
+		}
+	</section>
+
+	<section class="okienko">
+		<h3>Producenci</h3>
+		@for (osoba of producenci; track osoba.imie) {
+		<div class="osoba">
+			<img [src]="osoba.zdjecie" [alt]="osoba.imie">
+			<strong>{{ osoba.imie }}</strong>
+			<small>{{ osoba.rola }}</small>
+		</div>
+		}
+	</section>
+	</aside>
+
+  </div>
+</div>

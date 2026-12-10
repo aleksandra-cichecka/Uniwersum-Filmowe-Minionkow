@@ -1,25 +1,9 @@
-<!doctype html>
-
-<html>
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
-        <title>Minionkowe Uniwersum Filmowe</title>
-        
-        <link rel="stylesheet" href="app.css" />
-    </head>
-
-<body>
-
-    <nav class="navbar fixed-top bg-warning">
-
+<nav class="navbar fixed-top bg-warning">
     <div class="container-fluid">
-
         <ul class="navbar-nav flex-row gap-3">
-
             <li class="nav-item border-0"> 
                 <a class="nav-link d-block px-2 py-3 rounded custom-hover fw-bold text-dark"
-                routerLink="" 
+                routerLink="/" 
                 routerLinkActive="active" 
                 [routerLinkActiveOptions]="{exact: true}">
                 Strona główna
@@ -27,110 +11,32 @@
             </li>
 
             <li class="nav-item dropdown">
-
                 <a class="nav-link dropdown-toggle d-block px-2 py-3 rounded custom-hover text-dark" 
                     style="cursor: pointer;"
                     (click)="toggleFilmy()">
                     Filmy
                 </a>
-
                 <ul class="dropdown-menu" [class.show]="isFilmyOpen">
-                    <li>
-                        <a class="dropdown-item" 
-                        routerLink="/film/jak-ukrasc-ksiezyc" 
-                        routerLinkActive="active-link"
-                        (click)="isFilmyOpen = false">
-                        Jak ukraść Księżyc
-                        </a>
-                    </li>
-                    
-                    <li>
-                        <a class="dropdown-item" 
-                        routerLink="/film/minionki-rozrabiaja" 
-                        routerLinkActive="active-link"
-                        (click)="isFilmyOpen = false">
-                        Minionki rozrabiają
-                        </a>
-                    </li>
-
-                    <li>
-                        <a class="dropdown-item" 
-                        routerLink="/film/minionki" 
-                        routerLinkActive="active-link"
-                        (click)="isFilmyOpen = false">
-                        Minionki
-                        </a>
-                    </li>
-
-                    <li>
-                        <a class="dropdown-item" 
-                        routerLink="/film/gru-dru-i-minionki" 
-                        routerLinkActive="active-link"
-                        (click)="isFilmyOpen = false">
-                        Gru, Dru i Minionki
-                        </a>
-                    </li>  
-                    
-                    <li>
-                        <a class="dropdown-item" 
-                        routerLink="film/minionki-wejscie-gru" 
-                        routerLinkActive="active-link"
-                        (click)="isFilmyOpen = false">
-                        Minionki: Wejście Gru
-                        </a>
-                    </li>
-
-                    <li>
-                        <a class="dropdown-item" 
-                        routerLink="film/gru-i-minionki-pod-przykrywka" 
-                        routerLinkActive="active-link"
-                        (click)="isFilmyOpen = false">
-                        Gru i Minionki: Pod przykrywką
-                        </a>
-                    </li>
-                    
-                    <li>
-                        <a class="dropdown-item" 
-                        routerLink="film/minionki-i-straszydla" 
-                        routerLinkActive="active-link"
-                        (click)="isFilmyOpen = false">
-                        Minionki i straszydła
-                        </a>
-                    </li>                    
-
+                    <li><a class="dropdown-item" routerLink="/film/jak-ukrasc-ksiezyc" routerLinkActive="active-link" (click)="isFilmyOpen = false">Jak ukraść Księżyc</a></li>
+                    <li><a class="dropdown-item" routerLink="/film/minionki-rozrabiaja" routerLinkActive="active-link" (click)="isFilmyOpen = false">Minionki rozrabiają</a></li>
+                    <li><a class="dropdown-item" routerLink="/film/minionki" routerLinkActive="active-link" (click)="isFilmyOpen = false">Minionki</a></li>
+                    <li><a class="dropdown-item" routerLink="/film/gru-dru-i-minionki" routerLinkActive="active-link" (click)="isFilmyOpen = false">Gru, Dru i Minionki</a></li>  
+                    <li><a class="dropdown-item" routerLink="/film/minionki-wejscie-gru" routerLinkActive="active-link" (click)="isFilmyOpen = false">Minionki: Wejście Gru</a></li>
+                    <li><a class="dropdown-item" routerLink="/film/gru-i-minionki-pod-przykrywka" routerLinkActive="active-link" (click)="isFilmyOpen = false">Gru i Minionki: Pod przykrywką</a></li>
+                    <li><a class="dropdown-item" routerLink="/film/minionki-i-straszydla" routerLinkActive="active-link" (click)="isFilmyOpen = false">Minionki i straszydła</a></li>                    
                 </ul>
-
             </li>
 
             <li class="nav-item dropdown">
-
                 <a class="nav-link dropdown-toggle d-block px-2 py-3 rounded custom-hover text-dark" 
                     style="cursor: pointer;"
                     (click)="togglePlanowane()">
                     Planowane Filmy
                 </a>
-
                 <ul class="dropdown-menu" [class.show]="isPlanowaneOpen">
-                    <li>
-                        <a class="dropdown-item" 
-                        routerLink="planowane-filmy/film1" 
-                        routerLinkActive="active-link"
-                        (click)="isPlanowaneOpen = false">
-                        Film 1
-                        </a>
-                    </li>
-                    
-                    <li>
-                        <a class="dropdown-item" 
-                        routerLink="planowane-filmy/film2" 
-                        routerLinkActive="active-link"
-                        (click)="isPlanowaneOpen = false">
-                        Film 2
-                        </a>
-                    </li>
-
+                    <li><a class="dropdown-item" routerLink="/planowane-filmy/film1" routerLinkActive="active-link" (click)="isPlanowaneOpen = false">Film 1</a></li>
+                    <li><a class="dropdown-item" routerLink="/planowane-filmy/film2" routerLinkActive="active-link" (click)="isPlanowaneOpen = false">Film 2</a></li>
                 </ul>    
-
             </li>
 
             <li class="nav-item border-0"> 
@@ -141,29 +47,19 @@
                 Zgłoszenia
                 </a>
             </li>
-        
-
         </ul>
         
-
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-3">
             <li class="nav-item">
-                <a class="nav-link text-dark d-block px-2 py-3 rounded custom-hover" 
+                <a class="nav-link text-dark d-block px-2 py-3 rounded custom-hover fw-bold" 
                 style="cursor: pointer;">
-                Zarejestruj się
+                Zaloguj się
                 </a>
             </li>
         </ul>
-
     </div>
+</nav>
 
-    </nav>
-
-    <div style="margin-top: 80px;"> 
-        
+<div style="margin-top: 80px;"> 
     <router-outlet></router-outlet>
-    </div>
-
-</body>
-
-</html>
+</div>
