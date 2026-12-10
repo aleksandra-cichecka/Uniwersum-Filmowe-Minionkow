@@ -149,6 +149,12 @@ def get_me(user: User = Depends(require_login)):
 def get_filmy():
     return [f for f in filmy_db.values() if not f.is_planned]
 
+@app.get("/planowane-filmy/dostep", response_model=User)
+def check_planowane_filmy_access(
+    user: User = Depends(require_role("admin", "director")),
+):
+    return user
+
 @app.get("/planowane-filmy", response_model=list[Film])
 def get_planowane_filmy(_: User = Depends(require_login)):
     return [f for f in filmy_db.values() if f.is_planned]
