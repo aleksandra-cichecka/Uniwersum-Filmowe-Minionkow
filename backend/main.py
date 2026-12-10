@@ -25,14 +25,6 @@ class User(BaseModel):
     username: str
     role: str
 
-class FilmCreate(BaseModel):
-    title: str = Field(max_length=100)
-    year: int = Field(ge=2000, le=2035)
-    description: str
-    is_planned: bool = False
-
-class Film(FilmCreate):
-    id: int
 
 uzytkownicy = {
     "james": {"password": "james1234", "role": "admin"},
