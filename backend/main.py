@@ -77,7 +77,6 @@ def get_user(response: Response, token: Annotated[str | None, Cookie()] = None) 
         username = decode_access_token(token)
         if username in uzytkownicy:
             role = uzytkownicy[username]["role"]
-            # Odświeżenie ciasteczka przy każdym ruchu (tak jak miałaś wcześniej)
             nowy_token = create_access_token(
                 username,
                 role,
