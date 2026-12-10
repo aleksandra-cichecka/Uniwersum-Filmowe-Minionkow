@@ -147,7 +147,7 @@ def get_me(user: User = Depends(require_login)):
 
 @app.get("/filmy/dostep", response_model=User)
 def check_filmy_access(
-    user: User = Depends(require_role("admin", "director", "producer")),
+    user: User = Depends(require_role("admin", "director", "producer", "actor")),
 ):
     return user
 
