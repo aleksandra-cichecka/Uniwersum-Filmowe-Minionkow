@@ -100,9 +100,9 @@ def require_login(user: User | None = Depends(get_user)) -> User:
         )
     return user
 
-def require_roles(required_role: str):
+def require_roles(*allowed_roles: str):
     def checker(user: User = Depends(require_login)) -> User:
-        if user.role != required_role:
+        if user.role not in allowed_roles:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Brak uprawnień do wykonania tej akcji",
@@ -110,7 +110,6 @@ def require_roles(required_role: str):
         return user
 
     return checker
-
 
 @app.post("/login")
 def login(
@@ -145,6 +144,12 @@ def logout(response: Response):
 
 @app.get("/me", response_model=User)
 def get_me(user: User = Depends(require_login)):
+    return user
+
+@app.get("/filmy/dostep", response_model=User)
+def check_filmy_access(
+    user: User = Depends(require_roles("admin", "director", "producer")),
+):
     return user
 
 @app.get("/filmy", response_model=list[Film])
