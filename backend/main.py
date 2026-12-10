@@ -36,13 +36,16 @@ class Film(FilmCreate):
 
 uzytkownicy = {
     "james": {"password": "james1234", "role": "admin"},
-    "pierre": {"password": "pierre1234", "role": "director"},
+    "max": {"password": "max1234", "role": "director"},
     "ed": {"password": "ed1234", "role": "producer"},
     "henry": {"password": "henry1234", "role": "producer"},
     "kevin": {"password": "kevin1234", "role": "actor"},
     "bob": {"password": "bob1234", "role": "actor"},
     "stuart": {"password": "stuart1234", "role": "actor"}
 }
+
+filmy_db: dict[int, Film] = {}
+nastepne_id: int = 1
 
 def create_access_token(username: str, role: str, expires_delta: timedelta | None = None):
     to_encode = {"sub": username, "role": role}
@@ -77,7 +80,6 @@ def get_user(response: Response, token: Annotated[str | None, Cookie()] = None) 
         username = decode_access_token(token)
         if username in uzytkownicy:
             role = uzytkownicy[username]["role"]
-            # Odświeżenie ciasteczka przy każdym ruchu (tak jak miałaś wcześniej)
             nowy_token = create_access_token(
                 username,
                 role,
@@ -98,7 +100,7 @@ def require_login(user: User | None = Depends(get_user)) -> User:
         )
     return user
 
-def require_role(required_role: str):
+def require_roles(required_role: str):
     def checker(user: User = Depends(require_login)) -> User:
         if user.role != required_role:
             raise HTTPException(
