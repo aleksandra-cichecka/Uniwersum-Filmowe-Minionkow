@@ -98,9 +98,9 @@ def require_login(user: User | None = Depends(get_user)) -> User:
         )
     return user
 
-def require_role(required_role: str):
+def require_role(*allowed_roles: str):
     def checker(user: User = Depends(require_login)) -> User:
-        if user.role != required_role:
+        if user.role not in allowed_roles:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Brak uprawnień do wykonania tej akcji",
@@ -156,7 +156,7 @@ def get_planowane_filmy(_: User = Depends(require_login)):
 @app.post("/filmy", response_model=Film, status_code=status.HTTP_201_CREATED)
 def add_film(
     film: FilmCreate,
-    _: User = Depends(require_roles("admin", "director", "producer")),
+    _: User = Depends(require_role("admin", "director", "producer")),
 ):
     global nastepne_id
     nowy = Film(id=nastepne_id, **film.model_dump())
@@ -165,7 +165,7 @@ def add_film(
     return nowy
 
 @app.delete("/filmy/{film_id}")
-def delete_film(film_id: int, _: User = Depends(require_roles("admin"))):
+def delete_film(film_id: int, _: User = Depends(require_role("admin"))):
     if film_id not in filmy_db:
         raise HTTPException(status_code=404, detail="Nie znaleziono filmu")
     del filmy_db[film_id]
@@ -173,6 +173,6 @@ def delete_film(film_id: int, _: User = Depends(require_roles("admin"))):
 
 @app.get("/zgloszenia/dostep", response_model=User)
 def check_zgloszenia_access(
-    user: User = Depends(require_roles("admin")),
+    user: User = Depends(require_role("admin")),
 ):
     return user
