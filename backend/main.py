@@ -145,37 +145,17 @@ def logout(response: Response):
 def get_me(user: User = Depends(require_login)):
     return user
 
-@app.get("/filmy", response_model=list[Film])
-def get_filmy():
-    return [f for f in filmy_db.values() if not f.is_planned]
+@app.get("/filmy/dostep", response_model=User)
+def check_filmy_access(
+    user: User = Depends(require_role("admin", "director", "producer")),
+):
+    return user
 
 @app.get("/planowane-filmy/dostep", response_model=User)
 def check_planowane_filmy_access(
     user: User = Depends(require_role("admin", "director")),
 ):
     return user
-
-@app.get("/planowane-filmy", response_model=list[Film])
-def get_planowane_filmy(_: User = Depends(require_login)):
-    return [f for f in filmy_db.values() if f.is_planned]
-
-@app.post("/filmy", response_model=Film, status_code=status.HTTP_201_CREATED)
-def add_film(
-    film: FilmCreate,
-    _: User = Depends(require_role("admin", "director", "producer")),
-):
-    global nastepne_id
-    nowy = Film(id=nastepne_id, **film.model_dump())
-    filmy_db[nastepne_id] = nowy
-    nastepne_id += 1
-    return nowy
-
-@app.delete("/filmy/{film_id}")
-def delete_film(film_id: int, _: User = Depends(require_role("admin"))):
-    if film_id not in filmy_db:
-        raise HTTPException(status_code=404, detail="Nie znaleziono filmu")
-    del filmy_db[film_id]
-    return {"detail": "Usunięto film"}
 
 @app.get("/zgloszenia/dostep", response_model=User)
 def check_zgloszenia_access(
