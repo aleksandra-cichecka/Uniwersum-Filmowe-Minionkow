@@ -14,6 +14,8 @@ import { MinionkiIStraszydla} from './filmy/minionki-i-straszydla/minionki-i-str
 import { Film1 } from './planowane-filmy/film1/film1';
 import { Film2 } from './planowane-filmy/film2/film2';
 
+import { Scenariusz } from './filmy/scenariusz/scenariusz';
+
 import { LogowanieComponent} from './logowanie/logowanie';
 import { ZgloszeniaComponent} from './zgloszenia/zgloszenia';
 import { FormularzComponent} from './formularz/formularz';
@@ -23,6 +25,12 @@ const czyAdmin = () => {
     const auth = inject(AuthService);
     const router = inject(Router);
     return auth.currentUser()?.role === 'admin' ? true : router.createUrlTree(['/']);
+  };
+
+const czyRole = (...dozwoloneRole: string[]) => () => {
+    const auth = inject(AuthService);
+    const router = inject(Router);
+    return auth.hasAnyRole(dozwoloneRole) ? true : router.createUrlTree(['/']);
   };
 
 export const routes: Routes = [
@@ -48,6 +56,10 @@ export const routes: Routes = [
         canActivate: [czyAdmin],
         component: ListaChetnychComponent,
     },
+    {path: 'film/:tytul/scenariusz',
+        canActivate: [czyRole('admin', 'director', 'producer', 'actor')],
+        component: Scenariusz,
+      },
     
     { path: '**', redirectTo: '' } //nieznane adresy 
 
