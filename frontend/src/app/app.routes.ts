@@ -13,6 +13,8 @@ import { MinionkiIStraszydla} from './filmy/minionki-i-straszydla/minionki-i-str
 import { Film1 } from './planowane-filmy/film1/film1';
 import { Film2 } from './planowane-filmy/film2/film2';
 
+import { LogowanieComponent } from './logowanie/logowanie';
+
 export const routes: Routes = [
     { path: '', component: Glowna },
     { path: 'zgloszenia', component: Zgloszenia },
@@ -27,6 +29,8 @@ export const routes: Routes = [
 
     {path: 'planowane-filmy/film1', component: Film1},
     {path: 'planowane-filmy/film2', component: Film2},
+
+    { path: 'logowanie', component: LogowanieComponent },
     
     { path: '**', redirectTo: '' } //nieznane adresy 
 

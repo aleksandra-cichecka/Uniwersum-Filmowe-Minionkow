@@ -12,7 +12,6 @@ export class AuthService {
   private http = inject(HttpClient);
   private apiUrl = 'http://localhost:8000';
 
-  // Przechowuje aktualnie zalogowanego użytkownika (lub null)
   currentUser = signal<User | null>(null);
 
   login(username: string, password: string) {
