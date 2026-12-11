@@ -2,7 +2,7 @@ import jwt
 
 from fastapi import Cookie, Depends, FastAPI, Form, HTTPException, Response, status
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, Field
 
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
