@@ -1,6 +1,7 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Routes, Router } from '@angular/router';
+import { AuthService } from './services/auth.service';
 import { Glowna } from './glowna/glowna';
-import { Zgloszenia } from './zgloszenia/zgloszenia'
 
 import { JakUkrascKsiezyc} from './filmy/jak-ukrasc-ksiezyc/jak-ukrasc-ksiezyc';
 import { MinionkiRozrabiaja} from './filmy/minionki-rozrabiaja/minionki-rozrabiaja';
@@ -13,11 +14,20 @@ import { MinionkiIStraszydla} from './filmy/minionki-i-straszydla/minionki-i-str
 import { Film1 } from './planowane-filmy/film1/film1';
 import { Film2 } from './planowane-filmy/film2/film2';
 
-import { LogowanieComponent } from './logowanie/logowanie';
+import { LogowanieComponent} from './logowanie/logowanie';
+import { ZgloszeniaComponent} from './zgloszenia/zgloszenia';
+import { FormularzComponent} from './formularz/formularz';
+import { ListaChetnychComponent} from './listachetnych/listachetnych';
+
+const czyAdmin = () => {
+    const auth = inject(AuthService);
+    const router = inject(Router);
+    return auth.currentUser()?.role === 'admin' ? true : router.createUrlTree(['/']);
+  };
 
 export const routes: Routes = [
     { path: '', component: Glowna },
-    { path: 'zgloszenia', component: Zgloszenia },
+    { path: 'zgloszenia', component: ZgloszeniaComponent },
 
     { path: 'film/jak-ukrasc-ksiezyc', component: JakUkrascKsiezyc},
     { path: 'film/minionki-rozrabiaja', component: MinionkiRozrabiaja},
@@ -31,6 +41,13 @@ export const routes: Routes = [
     {path: 'planowane-filmy/film2', component: Film2},
 
     { path: 'logowanie', component: LogowanieComponent },
+
+    { path: 'zgloszenia', component: ZgloszeniaComponent },
+    { path: 'zgloszenia/formularz', component: FormularzComponent },
+    { path: 'zgloszenia/lista-chetnych',
+        canActivate: [czyAdmin],
+        component: ListaChetnychComponent,
+    },
     
     { path: '**', redirectTo: '' } //nieznane adresy 
 

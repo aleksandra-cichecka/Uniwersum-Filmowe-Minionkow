@@ -1,0 +1,42 @@
+<div class="container mt-4" style="max-width: 800px;">
+    <div class="card shadow-sm mb-5">
+      <div class="card-body p-4">
+        <h3 class="card-title mb-3">Formularz zgłoszeniowy do produkcji</h3>
+  
+        <form (ngSubmit)="wyslijZgloszenie()">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Imię</label>
+              <input type="text" class="form-control" [(ngModel)]="noweZgloszenie.imie" name="imie" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Nazwisko</label>
+              <input type="text" class="form-control" [(ngModel)]="noweZgloszenie.nazwisko" name="nazwisko" required />
+            </div>
+          </div>
+  
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">E-mail</label>
+              <input type="email" class="form-control" [(ngModel)]="noweZgloszenie.email" name="email" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Stanowisko / Rola</label>
+              <select class="form-select" [(ngModel)]="noweZgloszenie.rola_w_filmie" name="rola_w_filmie">
+                <option value="Aktor / Minionek">Aktor</option>
+                <option value="Animator">Operator kamery</option>
+                <option value="Scenarzysta">Scenarzysta</option>
+                <option value="Dźwiękowiec">Dźwiękowiec</option>
+              </select>
+            </div>
+          </div>
+  
+          <div class="mb-3">
+            <label class="form-label">Dlaczego powinniśmy wybrać Ciebie?</label>
+            <textarea class="form-control" rows="3" [(ngModel)]="noweZgloszenie.opis" name="opis" required></textarea>
+          </div>
+  
+          <button type="submit" class="btn btn-warning fw-bold">Wyślij zgłoszenie</button>
+        </form>
+      </div>
+    </div>

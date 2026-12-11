@@ -1,0 +1,38 @@
+<div class="container mt-4" style="max-width: 900px;">
+    <a routerLink="/zgloszenia" class="btn btn-outline-secondary btn-sm mb-3">← Powrót</a>
+  
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="card-title mb-3">Lista osób chętnych (Panel Admina)</h3>
+  
+        @if (listaZgloszen().length === 0) {
+          <p class="text-muted mb-0">Brak nadesłanych zgłoszeń.</p>
+        } @else {
+          <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+              <thead class="table-warning">
+                <tr>
+                  <th>#</th>
+                  <th>Imię i nazwisko</th>
+                  <th>E-mail</th>
+                  <th>Rola</th>
+                  <th>Opis</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (z of listaZgloszen(); track z.id) {
+                  <tr>
+                    <td>{{ z.id }}</td>
+                    <td>{{ z.imie }} {{ z.nazwisko }}</td>
+                    <td>{{ z.email }}</td>
+                    <td><span class="badge bg-dark">{{ z.rola_w_filmie }}</span></td>
+                    <td>{{ z.opis }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+  </div>

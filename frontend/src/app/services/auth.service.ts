@@ -49,4 +49,9 @@ export class AuthService {
     const role = this.currentUser()?.role;
     return role ? roles.includes(role) : false;
   }
+
+  constructor() {
+    this.checkAuth().subscribe();
+  }
 }
+

@@ -1,1 +1,39 @@
-<p>zgloszenia works!</p>
+<div class="container mt-5" style="max-width: 700px;">
+    <h2 class="text-center mb-4">Zgłoszenia do produkcji</h2>
+  
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm text-center">
+          <div class="card-body d-flex flex-column justify-content-between p-4">
+            <div>
+              <h4 class="card-title">Formularz zgłoszeniowy</h4>
+              <p class="card-text text-muted">
+                Chcesz zagrać w kolejnym filmie z uniwersum Minionków? Wypełnij formularz!
+              </p>
+            </div>
+            <a routerLink="/zgloszenia/formularz" class="btn btn-warning fw-bold mt-3">
+              Przejdź do formularza
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      @if (auth.currentUser()?.role === 'admin') {
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm text-center border-warning">
+            <div class="card-body d-flex flex-column justify-content-between p-4">
+              <div>
+                <h4 class="card-title">Lista chętnych</h4>
+                <p class="card-text text-muted">
+                  Podgląd wszystkich nadesłanych zgłoszeń (dostęp tylko dla administratora).
+                </p>
+              </div>
+              <a routerLink="/zgloszenia/lista-chetnych" class="btn btn-dark fw-bold mt-3">
+                Zobacz listę chętnych
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>

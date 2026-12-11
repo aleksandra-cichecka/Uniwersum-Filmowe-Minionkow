@@ -1,9 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
-  imports: [],
   selector: 'app-zgloszenia',
-  styleUrl: './zgloszenia.css',
+  standalone: true,
+  imports: [RouterLink],
   templateUrl: './zgloszenia.html',
+  styleUrl: './zgloszenia.css',
 })
-export class Zgloszenia {}
+export class ZgloszeniaComponent {
+  public auth = inject(AuthService);
+}
