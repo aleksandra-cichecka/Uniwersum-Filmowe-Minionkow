@@ -1,7 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+
+export interface Zgloszenie {
+  id: number;
+  imie: string;
+  nazwisko: string;
+  email: string;
+  rola_w_filmie: string;
+  opis: string;
+}
 
 @Component({
   selector: 'app-formularz',
@@ -11,7 +19,6 @@ import { Router } from '@angular/router';
   styleUrl: './formularz.css',
 })
 export class FormularzComponent {
-  private http = inject(HttpClient);
   private router = inject(Router);
 
   noweZgloszenie = {
@@ -23,18 +30,29 @@ export class FormularzComponent {
   };
 
   wyslijZgloszenie() {
-    this.http
-      .post('http://localhost:8000/zgloszenia', this.noweZgloszenie)
-      .subscribe({
-        next: () => {
-          alert('Wysłano zgłoszenie');
-          setTimeout(() => {
-            this.router.navigate(['/']);
-          }, 1500);
-        },
-        error: () => {
-          alert('Nie udało się wysłać zgłoszenia. Upewnij się, że wszystkie pola są poprawnie wypełnione.');
-        },
-      });
+    if (
+      this.noweZgloszenie.imie.trim().length < 2 ||
+      this.noweZgloszenie.nazwisko.trim().length < 2 ||
+      !this.noweZgloszenie.email.includes('@')
+    ) {
+      alert('Upewnij się, że wszystkie pola są poprawnie wypełnione.');
+      return;
+    }
+
+    const zapisane = localStorage.getItem('zgloszenia');
+    const lista: Zgloszenie[] = zapisane ? JSON.parse(zapisane) : [];
+
+    const nowe: Zgloszenie = {
+      id: lista.length > 0 ? Math.max(...lista.map((z) => z.id)) + 1 : 1,
+      ...this.noweZgloszenie,
+    };
+
+    lista.push(nowe);
+    localStorage.setItem('zgloszenia', JSON.stringify(lista));
+
+    alert('Wysłano zgłoszenie');
+    setTimeout(() => {
+      this.router.navigate(['/']);
+    }, 1500);
   }
 }
