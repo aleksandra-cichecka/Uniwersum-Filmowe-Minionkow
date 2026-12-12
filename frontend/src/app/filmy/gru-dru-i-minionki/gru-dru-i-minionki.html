@@ -1,23 +1,81 @@
-@if (auth.isLoggedIn()) {
-  <div class="container">
-    <a routerLink="scenariusz" class="btn btn-warning fw-bold mt-3">Zobacz scenariusz</a>
-  </div>
-}
+<h1 class="text-center mb-3">Gru, Dru i minionki</h1>
 
-<article class="container mt-4">
-  <section>
-    <h1>Gru, Dru i Minionki</h1>
-  </section>
 
-  <section class="container my-4 sekcja-opis">
-    <div class="card shadow-sm">
-      <div class="card-body p-4">
-        <h2 class="card-title mb-3">Opis</h2>
-        <p class="card-text tekst-opisu">
-          Niedoszły dziecięcy gwiazdor z lat 80., Balthazar Bratt, ma plan zdominowania całego świata. Para agentów Ligi Antyzłoczyńców, Gru i Lucy, muszą mu w tym przeszkodzić. W międzyczasie główny bohater dowiaduje się, że ma bajecznie bogatego brata bliźniaka Dru, który chciałby pójść w jego ślady.
-        </p>
+<div class="container-fluid mt-4">
+  <div class="row g-4"> 
+
+    
+    <aside class="col-12 col-lg-2">
+      <ngb-carousel class="reklamy" [interval]="7000"
+        [showNavigationArrows]="false" [showNavigationIndicators]="false">
+        @for (film of reklamy; track film.link) {
+          <ng-template ngbSlide>
+            <a class="reklama" [routerLink]="film.link">
+              <img [src]="film.plakat" [alt]="film.tytul">
+              <span class="podpis">{{ film.tytul }}</span>
+            </a>
+          </ng-template>
+        }
+      </ngb-carousel>
+    </aside>
+
+    <main class="col-12 col-lg-7">
+      
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        
+        <a routerLink="/glowna" class="btn btn-outline-secondary btn-sm">← Do strony głównej</a>
+
+        @if (auth.isLoggedIn()) {
+          <a routerLink="scenariusz" class="btn btn-warning fw-bold">Zobacz scenariusz</a>
+        }
+
       </div>
-    </div>
-  </section>
-  
-</article>
+
+        <article>
+
+
+          <section class="sekcja-opis">
+            <div class="card shadow-sm">
+              <div class="card-body p-4">
+                <h2 class="card-title mb-3">Opis filmu</h2>
+                <p class="card-text tekst-opisu">
+                 
+		             Niedoszły dziecięcy gwiazdor z lat 80., Balthazar Bratt, ma plan zdominowania całego świata. Para agentów Ligi Antyzłoczyńców, Gru i Lucy, muszą mu w tym przeszkodzić. W międzyczasie główny bohater dowiaduje się, że ma bajecznie bogatego brata bliźniaka Dru, który chciałby pójść w jego ślady.
+
+
+                </p>
+              </div>
+            </div>
+          </section>
+        </article>
+
+    </main>
+
+    <aside class="col-12 col-lg-3">
+
+      <div class="card shadow-sm sticky-top mb-4" style="top: 100px;"> 
+        <img src="plakat-gru-dru-i-minionki.jpg" class="card-img-top" alt="Plakat filmu Gru dru i minionki">
+      </div>
+
+          <div class="card shadow-sm text-center ">
+            <div class="card-body d-flex flex-column justify-content-between p-4">
+              <div>
+                <h4 class="card-title">Formularz zgłoszeniowy</h4>
+                <p class="card-text text-muted">
+                  Chcesz zagrać w kolejnym filmie z uniwersum Minionków? Wypełnij formularz!
+                </p>
+              </div>
+              <a routerLink="/zgloszenia/formularz" class="btn btn-warning fw-bold mt-3">
+                Przejdź do formularza
+              </a>
+            </div>
+          </div>
+
+      
+
+    </aside>
+
+
+
+  </div>
+</div>

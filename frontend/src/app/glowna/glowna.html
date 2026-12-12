@@ -18,38 +18,44 @@
       </ngb-carousel>
     </aside>
 
-   
-    <main class="col-12 col-lg-8">
-		<h2 class="text-center mb-3">Nasi aktorzy</h2>
-      <ngb-carousel class="custom-carousel">
-        <ng-template ngbSlide>
-          <div class="slajd">
-            <div class="picsum-img-wrapper">
-              <img [src]="images[0]" alt="bob">
-            </div>
-            <div class="opis"><h3>Bob</h3></div>
-          </div>
-        </ng-template>
+<main class="col-lg-8">
+  <h2 class="text-center mb-4">Nasze Filmy</h2>
+  
+  <ngb-carousel class="custom-carousel" [showNavigationArrows]="false" [showNavigationIndicators]="true">
+    
+    @for (grupa of filmy; track $index) {
+      <ng-template ngbSlide>
+        <div class="container py-2">
+          <div class="row g-3 justify-content-center">
+            
+            @for (film of grupa; track film.tytul) {
+              <div class="col-12 col-md-4">
+                <div class="card h-100 shadow-sm">
+                  <img [src]="film.img" class="card-img-top" [alt]="film.tytul" style="height: 500px; object-fit: cover;">
+                  
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ film.tytul }}</h5>
+                    <p class="card-text text-muted flex-grow-1">{{ film.opis }}</p>
+                    
+                    <a [routerLink]="film.link" class="btn btn-warning fw-bold w-100 mt-2">
+                      Zobacz szczegóły
+                    </a>
+                  </div>
+                </div>
+              </div>
+            }
 
-        <ng-template ngbSlide>
-          <div class="slajd">
-            <div class="picsum-img-wrapper">
-              <img [src]="images[1]" alt="stuart">
-            </div>
-            <div class="opis"><h3>Stuart</h3></div>
           </div>
-        </ng-template>
+        </div>
+      </ng-template>
+    }
 
-        <ng-template ngbSlide>
-          <div class="slajd">
-            <div class="picsum-img-wrapper">
-              <img [src]="images[2]" alt="kevin">
-            </div>
-            <div class="opis"><h3>Kevin</h3></div>
-          </div>
-        </ng-template>
-      </ngb-carousel>
-    </main>
+  </ngb-carousel>
+</main> 
+
+
+
+
 
 	<aside class="col-12 col-lg-2 tworcy">
 	<section class="okienko">

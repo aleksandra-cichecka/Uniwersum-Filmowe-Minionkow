@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  --wysokosc: max(600px, calc(100vh - 155px));
+}
+
+.sekcja-opis {
+    max-width: 100%;
+  }
+  
+  .tekst-opisu {
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+.reklamy { display: block; border-radius: 10px; overflow: hidden; }
+
+.reklama { display: block; position: relative; height: var(--wysokosc); background: #222; }
+
+.reklama img { width: 100%; height: 100%; object-fit: cover; }
+
+.podpis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px;
+  background: #ffe44c;
+  color: #222;
+  font-weight: bold;
+  text-align: center;
+}

@@ -40,7 +40,9 @@ export class Scenariusz {
     'minionki-i-straszydla': {
       tytul: 'Minionki i straszydła',
       tresc: 'Scena 1: Niespodziewane spotkanie z potworami z innego wymiaru...',
-    },
+    }
+
+    
   };
 
   get aktualnyScenariusz() {
