@@ -40,3 +40,15 @@
   font-weight: 700;
   border: 2px solid #e0c200;
 }
+
+.link-klik {
+  cursor: pointer;
+}
+
+.okno-logowania {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: 300px;
+  z-index: 1050;
+}

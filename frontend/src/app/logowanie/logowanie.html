@@ -1,11 +1,9 @@
-<div class="container mt-5" style="max-width: 400px;">
-    <div class="card shadow-sm">
-      <div class="card-body p-4">
-        <h3 class="card-title text-center mb-4">Logowanie</h3>
-  
-        @if (errorMessage) {
-          <div class="alert alert-danger py-2">{{ errorMessage }}</div>
-        }
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h3 class="card-title text-center mb-4">Logowanie</h3>
+      @if (errorMessage) {
+        <div class="alert alert-danger py-2">{{ errorMessage }}</div>
+      }
   
         <form (ngSubmit)="onSubmit()">
           <div class="mb-3">
@@ -36,4 +34,3 @@
         </form>
       </div>
     </div>
-  </div>

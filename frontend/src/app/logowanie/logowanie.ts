@@ -1,6 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service'; 
 
 @Component({
@@ -12,7 +11,8 @@ import { AuthService } from '../services/auth.service';
 })
 export class LogowanieComponent {
   private authService = inject(AuthService);
-  private router = inject(Router);
+
+  zalogowano = output<void>();
 
   username = '';
   password = '';
@@ -22,7 +22,9 @@ export class LogowanieComponent {
     this.errorMessage = '';
     this.authService.login(this.username, this.password).subscribe({
       next: () => {
-        this.router.navigate(['/']); 
+        this.username = '';
+        this.password = '';
+        this.zalogowano.emit();
       },
       error: (err) => {
         this.errorMessage = err.error?.detail || 'Błędny login lub hasło';

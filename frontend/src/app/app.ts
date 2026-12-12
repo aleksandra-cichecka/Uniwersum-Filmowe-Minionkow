@@ -1,9 +1,10 @@
 import { Component, OnInit, inject, signal, ElementRef, HostListener } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from './services/auth.service';
+import { LogowanieComponent } from './logowanie/logowanie';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, LogowanieComponent],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -18,6 +19,7 @@ export class App implements OnInit {
 
   isFilmyOpen = false;
   isPlanowaneOpen = false;
+  isLoginOpen = false;
 
   ngOnInit() {
     this.auth.checkAuth().subscribe();
@@ -33,11 +35,14 @@ export class App implements OnInit {
     this.isFilmyOpen = false;
   }
 
+  toggleLogin() {
+    this.isLoginOpen = !this.isLoginOpen;
+    this.isFilmyOpen = false;
+    this.isPlanowaneOpen = false;
+  }
+
   wyloguj() {
-    this.auth.logout().subscribe(() => {
-      this.isPlanowaneOpen = false;
-      this.router.navigate(['/']);
-    });
+    this.auth.logout().subscribe();
   }
 
   @HostListener('document:click', ['$event'])

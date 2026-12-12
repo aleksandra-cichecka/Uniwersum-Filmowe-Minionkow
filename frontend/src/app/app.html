@@ -64,12 +64,17 @@
                     </a>
                 </li>
             } @else {
-                <li class="nav-item">
-                    <a class="nav-link text-dark d-block px-2 py-3 rounded custom-hover fw-bold" 
-                       routerLink="/logowanie"
-                       routerLinkActive="active">
+                <li class="nav-item dropdown position-relative">
+                    <a class="nav-link text-dark d-block px-2 py-3 rounded custom-hover fw-bold link-klik" 
+                       (click)="toggleLogin()">
                        Zaloguj się
                     </a>
+
+                    @if (isLoginOpen) {
+                        <div class="okno-logowania">
+                            <app-logowanie (zalogowano)="isLoginOpen = false"></app-logowanie>
+                        </div>
+                    }
                 </li>
             }
         </ul>

@@ -54,7 +54,7 @@ filmy = [
     [
       { tytul: 'Minionki i straszydła', opis: 'Nowe przygody Minionków.', img: 'plakat-minionki-i-straszydla.jpg', link: '/film/minionki-i-straszydla' },
       { tytul: 'Minionki kontra projekt z webowych', opis: 'Wkrótce!', img: 'plakat-planowany1.jpg', link: '/planowane-filmy/film1' },
-      { tytul: 'Minionki kończą studia! ', opis: 'Wkrótce!', img: 'plakat-planowany2.jpg', link: '/planowane-filmy/film2' }
+      { tytul: 'Minionki kończą studia! ', opis: 'Wkrótce! (Mamy nadzieję)', img: 'plakat-planowany2.jpg', link: '/planowane-filmy/film2' }
     ]
   ];
 
