@@ -77,10 +77,11 @@
           <div class="accordion-item">
             <h2 class="accordion-header">
               <button
-                class="accordion-button collapsed"
+                class="accordion-button"
+                [class.collapsed]="!otwarteElementy[1]"
                 type="button"
                 (click)="toggleElement(1)">
-
+          
               </button>
             </h2>
             <div class="accordion-collapse collapse" [class.show]="otwarteElementy[1]">
@@ -93,11 +94,12 @@
 
           <div class="accordion-item">
             <h2 class="accordion-header">
-              <button
-                class="accordion-button collapsed"
+                            <button
+                class="accordion-button"
+                [class.collapsed]="!otwarteElementy[2]"
                 type="button"
                 (click)="toggleElement(2)">
-
+          
               </button>
             </h2>
             <div class="accordion-collapse collapse" [class.show]="otwarteElementy[2]">
