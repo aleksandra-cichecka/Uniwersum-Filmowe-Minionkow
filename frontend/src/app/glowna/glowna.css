@@ -10,8 +10,8 @@
   border-radius: 15px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   padding: 20px;
-  padding-bottom: 60px;
-  min-height: 650px; 
+  padding-bottom: 20px;
+  min-height: 550px;
 }
 
 .card {
@@ -92,17 +92,3 @@
 .osoba img { width: 9vh; height: 9vh; object-fit: cover; border-radius: 50%; }
 
 
-
-:host ::ng-deep .custom-carousel .carousel-indicators button {
-  background-color: #000 !important;
-  width: 15px !important;
-  height: 15px !important;
-  border-radius: 50% !important;
-}
-:host ::ng-deep .custom-carousel .carousel-indicators button.active {
-  background-color: #ffe44c !important;
-}
-:host ::ng-deep .custom-carousel .carousel-control-prev-icon,
-:host ::ng-deep .custom-carousel .carousel-control-next-icon {
-  filter: invert(1) !important;
-}
