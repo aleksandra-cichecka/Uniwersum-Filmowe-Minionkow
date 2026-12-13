@@ -10,14 +10,7 @@ import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
 })
 export class Glowna 
 {
-  images = [
-  'bob.png',
-  'stuart.png',
-  'kevin.png',
-  'otto.png',
-  'dick.png',
-  'dave.png'
-];
+
 
 reklamy = [
     { tytul: 'Jak ukraść Księżyc', plakat: 'plakat-1.jpg', link: '/film/jak-ukrasc-ksiezyc' },

@@ -34,7 +34,7 @@
         <article>
 
 
-          <section class="sekcja-opis">
+          <section class="sekcja-opis mb-3">
             <div class="card shadow-sm">
               <div class="card-body p-4">
                 <h2 class="card-title mb-3">Opis filmu</h2>
@@ -45,6 +45,27 @@
             </div>
           </section>
         </article>
+
+
+      <h2 class="text-center mb-3">W filmie zagrali:</h2>
+      <ngb-carousel class="custom-carousel">
+        
+        @for (aktor of aktorzy; track aktor.imie) {
+          <ng-template ngbSlide>
+            <div class="slajd">
+              <div class="picsum-img-wrapper">
+                <img [src]="aktor.zdjecie" [alt]="aktor.imie">
+              </div>
+              <div class="opis">
+                <h3>{{ aktor.imie }}</h3>
+              </div>
+            </div>
+          </ng-template>
+        }
+
+      </ngb-carousel>
+
+
 
     </main>
 

@@ -23,4 +23,10 @@ export class MinionkiIStraszydla {
     { tytul: 'Gru i Minionki: Pod przykrywką', plakat: 'plakat-6.jpg', link: '/film/gru-i-minionki-pod-przykrywka' },
     
   ];
+
+  otwarteElementy: boolean[] = [true, false, false];
+
+  toggleElement(index: number) {
+    this.otwarteElementy[index] = !this.otwarteElementy[index];
+  }
 }

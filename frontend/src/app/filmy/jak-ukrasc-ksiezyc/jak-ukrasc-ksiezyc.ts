@@ -13,7 +13,14 @@ import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
 export class JakUkrascKsiezyc {
   public auth = inject(AuthService);
 
-
+  aktorzy = [
+    { zdjecie: 'gru.png', imie: 'Gru' },
+    { zdjecie: 'wektor.png', imie: 'Wektor' },
+    { zdjecie: 'agnes.jpg', imie: 'Agnes' },
+    { zdjecie: 'edith.png', imie: 'Edith' },
+    { zdjecie: 'margo.png', imie: 'Margo' },
+    { zdjecie: 'minions.png', imie: 'Minionki' }
+  ];
   
 reklamy = [
     { tytul: 'Jak ukraść Księżyc', plakat: 'plakat-1.jpg', link: '/film/jak-ukrasc-ksiezyc' },

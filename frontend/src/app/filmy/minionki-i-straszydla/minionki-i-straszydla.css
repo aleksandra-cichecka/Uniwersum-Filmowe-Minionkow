@@ -36,3 +36,45 @@
   font-weight: bold;
   text-align: center;
 }
+
+
+
+.accordion-item {
+  border: 2px solid #ffe44c; 
+  border-radius: 10px; 
+  margin-bottom: 10px; 
+  overflow: hidden; 
+}
+
+.accordion-button {
+  background-color: #ffe44c; 
+  color: #333;
+  font-weight: bold;
+  box-shadow: none !important;
+}
+
+
+.accordion-button:hover {
+  background-color: #fff8d6; 
+  color: #000;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #ffe44c; 
+  color: #333;
+  box-shadow: none !important;
+}
+
+.accordion-button::after {
+  filter: brightness(0.2); 
+}
+
+.dick {
+ width: 250px;
+  height: 250px;
+  object-fit: contain;
+  border-radius: 10px; 
+  float: right;
+  margin-left: 15px;
+  margin-bottom: 10px;
+}

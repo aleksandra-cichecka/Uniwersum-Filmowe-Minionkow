@@ -22,4 +22,43 @@ export class GruDruIMinionki {
     { tytul: 'Gru i Minionki: Pod przykrywką', plakat: 'plakat-6.jpg', link: '/film/gru-i-minionki-pod-przykrywka' },
     { tytul: 'Minionki i straszydła', plakat: 'plakat-7.jpg', link: '/film/minionki-i-straszydla' },
   ];
+
+  pytania = [
+    {
+      tresc: 'Kim jest Dru dla Gru?',
+      opcje: ['bratem ciotecznym', 'bratem bliźniakiem', 'młodszym bratem', 'ojcem'],
+      poprawna: 'bratem bliźniakiem',
+      wybrana: '' 
+    },
+    {
+      tresc: 'Kto jest złoczyńcą?',
+      opcje: ['Gru', 'Dru', 'Mel', 'Balthazar Bratt'],
+      poprawna: 'Balthazar Bratt',
+      wybrana: ''
+    },
+    {
+      tresc: 'Co chciałaby zobaczyć Agnes?',
+      opcje: ['Konia', 'Owce', 'Różowego Minionka', 'Jednorożca'],
+      poprawna: 'Jednorożca',
+      wybrana: ''
+    }
+  ];
+
+  czySprawdzono = false;
+  wynik = 0;
+
+  wybierzOdpowiedz(indexPytania: number, opcja: string) {
+    this.pytania[indexPytania].wybrana = opcja;
+    this.czySprawdzono = false; 
+  }
+
+  sprawdzTest() {
+    this.wynik = 0;
+    for (let p of this.pytania) {
+      if (p.wybrana === p.poprawna) {
+        this.wynik++;
+      }
+    }
+    this.czySprawdzono = true; 
+  }
 }

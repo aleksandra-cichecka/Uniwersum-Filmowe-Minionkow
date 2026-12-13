@@ -36,3 +36,20 @@
   font-weight: bold;
   text-align: center;
 }
+
+.btn-outline-secondary {
+  border: 2px solid #ccc;
+  color: #333;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #f8f9fa;
+  border-color: #ffcc00;
+}
+
+.btn-warning {
+  border-radius: 8px;
+  transition: all 0.2s;
+}

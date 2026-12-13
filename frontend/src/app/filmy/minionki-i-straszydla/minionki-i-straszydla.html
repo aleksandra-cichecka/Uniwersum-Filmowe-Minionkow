@@ -33,7 +33,7 @@
         <article>
 
 
-          <section class="sekcja-opis">
+          <section class="sekcja-opis mb-3">
             <div class="card shadow-sm">
               <div class="card-body p-4">
                 <h2 class="card-title mb-3">Opis filmu</h2>
@@ -49,6 +49,75 @@
             </div>
           </section>
         </article>
+
+        <h2 class="text-center mb-3">Czy wiedziałeś że..?</h2>
+        <div class="accordion shadow-sm" id="accordionExample">
+  
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button"
+                [class.collapsed]="!otwarteElementy[0]"
+                type="button"
+                (click)="toggleElement(0)">
+          
+              </button>
+            </h2>
+            <div class="accordion-collapse collapse" [class.show]="otwarteElementy[0]">
+              <div class="accordion-body">
+                Minionki i straszydła” to pierwsza i jedyna główna część serii „Jak ukraść księżyc” bez Gru,
+                 ponieważ akcja filmu rozgrywa się na długo przed jego narodzinami. Pojawia się on jednak w 
+                 napisach końcowych – w jednej ze scen pokazany jest jako małe dziecko, a w innej jako dorosły.
+                  W tej sekwencji pojawia się także Agnes, co czyni ten film pierwszym w serii spin-offów o Minionkach, 
+                  w którym wystąpiła któraś z trzech dziewczynek Gru.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                (click)="toggleElement(1)">
+
+              </button>
+            </h2>
+            <div class="accordion-collapse collapse" [class.show]="otwarteElementy[1]">
+              <div class="accordion-body">
+                Zgodnie z kanonem, „Minionki i straszydła” to film, którego akcja rozgrywa się najwcześniej w całej
+                 franczyzie - w Hollywood lat 20. XX wieku (nie licząc prologu pierwszego filmu)
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                (click)="toggleElement(2)">
+
+              </button>
+            </h2>
+            <div class="accordion-collapse collapse" [class.show]="otwarteElementy[2]">
+              <div class="accordion-body d-flex gap-3">
+                <div class="flex-grow-1">
+                  Film ten jest również pierwszym przypadkiem, w którym projekt wysokiego, jednookiego Minionka
+                  został wykorzystany poza plakatami promocyjnymi filmów.
+                </div>
+                <div>
+                  <img
+                    src="dick.png"
+                    class="dick"
+                    alt="minionek Dick"
+                  />
+                </div>
+              </div>
+            </div>
+        </div>
+
+</div>
 
     </main>
 

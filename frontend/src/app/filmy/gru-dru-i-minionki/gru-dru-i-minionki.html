@@ -49,6 +49,53 @@
           </section>
         </article>
 
+        <div class="container my-5">
+          <div class="card shadow-sm">
+            <div class="card-body p-4">
+              <h2 class="card-title text-center mb-4">Quiz: Jak dobrze znasz film?</h2>
+
+              @for (pytanie of pytania; track $index; let i = $index) {
+                <div class="mb-4">
+                  <h5 class="mb-3">{{ i + 1 }}. {{ pytanie.tresc }}</h5>
+                  
+                  <div class="d-flex flex-column gap-2">
+                    @for (opcja of pytanie.opcje; track opcja) {
+                      <button 
+                        type="button" 
+                        class="btn text-start"
+                        [class.btn-warning]="pytanie.wybrana === opcja"
+                        [class.btn-outline-secondary]="pytanie.wybrana !== opcja"
+                        (click)="wybierzOdpowiedz(i, opcja)">
+                        {{ opcja }}
+                      </button>
+                    }
+                  </div>
+                </div>
+              }
+
+              <div class="text-center mt-4">
+                <button class="btn btn-warning fw-bold px-5" (click)="sprawdzTest()">
+                  Sprawdź odpowiedzi
+                </button>
+              </div>
+
+              @if (czySprawdzono) {
+                <div class="mt-4 text-center">
+                  <h4>Twój wynik: {{ wynik }} / {{ pytania.length }}</h4>
+                  
+                  @if (wynik === pytania.length) {
+                    <div class="alert alert-success mt-3">Brawo! Znasz ten film na wylot!</div>
+                  } @else if (wynik > 0) {
+                    <div class="alert alert-info mt-3">Niezły wynik! Widać, że oglądałaś ten film.</div>
+                  } @else {
+                    <div class="alert alert-danger mt-3">Musisz obejrzeć ten film jeszcze raz!</div>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
     </main>
 
     <aside class="col-12 col-lg-3">
