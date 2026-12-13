@@ -47,8 +47,19 @@ export class App implements OnInit {
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: Event) {
-    const clickedInside = this.eRef.nativeElement.contains(event.target);
-    if (!clickedInside) {
+    const target = event.target as HTMLElement;
+
+    const isClickOnLoginBtn = target.closest('.link-klik');
+    const isClickInsideLogin = target.closest('.okno-logowania');
+
+    const isClickOnFilmy = target.closest('.btn-filmy'); 
+    const isClickOnPlanowane = target.closest('.btn-planowane');
+    const isClickInsideDropdown = target.closest('.dropdown-menu');
+
+    if (!isClickOnLoginBtn && !isClickInsideLogin && 
+        !isClickOnFilmy && !isClickOnPlanowane && !isClickInsideDropdown) {
+      
+      this.isLoginOpen = false;
       this.isFilmyOpen = false;
       this.isPlanowaneOpen = false;
     }

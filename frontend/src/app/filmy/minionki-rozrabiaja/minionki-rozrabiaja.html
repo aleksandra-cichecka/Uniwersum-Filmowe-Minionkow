@@ -6,7 +6,7 @@
 
     
     <aside class="col-12 col-lg-2">
-      <ngb-carousel class="reklamy" [interval]="7000"
+      <ngb-carousel class="reklamy-sticky" [interval]="7000"
         [showNavigationArrows]="false" [showNavigationIndicators]="false">
         @for (film of reklamy; track film.link) {
           <ng-template ngbSlide>
