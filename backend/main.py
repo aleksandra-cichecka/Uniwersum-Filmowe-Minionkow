@@ -2,7 +2,7 @@ import jwt
 
 from fastapi import Cookie, Depends, FastAPI, Form, HTTPException, Response, status
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
@@ -24,20 +24,6 @@ app.add_middleware(
 class User(BaseModel):
     username: str
     role: str
-
-class ZgloszenieCreate(BaseModel):
-    imie: str = Field(min_length=2, max_length=50)
-    nazwisko: str = Field(min_length=2, max_length=50)
-    email: str
-    rola_w_filmie: str
-    opis: str = Field(max_length=500)
-
-class Zgloszenie(ZgloszenieCreate):
-    id: int
-
-zgloszenia_db: list[Zgloszenie] = []
-nastepne_zgloszenie_id: int = 1
-
 
 uzytkownicy = {
     "james": {"password": "james1234", "role": "admin"},
@@ -161,15 +147,3 @@ def check_planowane_filmy_access(
 ):
     return user
 
-
-@app.post("/zgloszenia", response_model=Zgloszenie, status_code=status.HTTP_201_CREATED)
-def dodaj_zgloszenie(zgloszenie: ZgloszenieCreate):
-    global nastepne_zgloszenie_id
-    nowe = Zgloszenie(id=nastepne_zgloszenie_id, **zgloszenie.model_dump())
-    zgloszenia_db.append(nowe)
-    nastepne_zgloszenie_id += 1
-    return nowe
-
-@app.get("/zgloszenia", response_model=list[Zgloszenie])
-def pobierz_zgloszenia(_: User = Depends(require_role("admin"))):
-    return zgloszenia_db
