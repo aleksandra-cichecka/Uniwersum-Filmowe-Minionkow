@@ -48,7 +48,6 @@ export const routes: Routes = [
     {path: 'planowane-filmy/film1', component: Film1},
     {path: 'planowane-filmy/film2', component: Film2},
 
-    { path: 'zgloszenia', component: ZgloszeniaComponent },
     { path: 'zgloszenia/formularz', component: FormularzComponent },
     { path: 'zgloszenia/lista-chetnych',
         canActivate: [czyAdmin],

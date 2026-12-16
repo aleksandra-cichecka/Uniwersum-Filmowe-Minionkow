@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 
 export interface Zgloszenie {
@@ -18,11 +19,16 @@ export interface Zgloszenie {
   styleUrl: './listachetnych.css',
 })
 export class ListaChetnychComponent implements OnInit {
+  private http = inject(HttpClient);
   listaZgloszen = signal<Zgloszenie[]>([]);
 
 ngOnInit() {
-    const zapisane = localStorage.getItem('zgloszenia');
-    const lista: Zgloszenie[] = zapisane ? JSON.parse(zapisane) : [];
-    this.listaZgloszen.set(lista);
+  this.http
+  .get<Zgloszenie[]>('http://localhost:8000/zgloszenia', { withCredentials: true })
+  .subscribe({
+    next: (dane) => this.listaZgloszen.set(dane),
+    error: () => this.listaZgloszen.set([]),
+  });
   }
 }
+

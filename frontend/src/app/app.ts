@@ -1,5 +1,5 @@
-import { Component, OnInit, inject, signal, ElementRef, HostListener } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, inject, signal, HostListener } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from './services/auth.service';
 import { LogowanieComponent } from './logowanie/logowanie';
 
@@ -9,21 +9,14 @@ import { LogowanieComponent } from './logowanie/logowanie';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App implements OnInit {
+export class App {
   auth = inject(AuthService);
-  private router = inject(Router);
-
-  private eRef = inject(ElementRef);
 
   protected readonly title = signal('projekt');
 
   isFilmyOpen = false;
   isPlanowaneOpen = false;
   isLoginOpen = false;
-
-  ngOnInit() {
-    this.auth.checkAuth().subscribe();
-  }
 
   toggleFilmy() {
     this.isFilmyOpen = !this.isFilmyOpen;

@@ -3,15 +3,19 @@ import jwt
 from fastapi import Cookie, Depends, FastAPI, Form, HTTPException, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+from sqlmodel import Session, select
 
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
+
+from database import Zgloszenie, ZgloszenieCreate, create_db_and_tables, get_session
 
 SECRET_KEY = "abcdefghijk123456789"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 app = FastAPI()
+create_db_and_tables()
 
 app.add_middleware(
     CORSMiddleware,
@@ -146,4 +150,19 @@ def check_planowane_filmy_access(
     user: User = Depends(require_role("admin", "director")),
 ):
     return user
+
+@app.post("/zgloszenia", response_model=Zgloszenie, status_code=status.HTTP_201_CREATED)
+def dodaj_zgloszenie(zgloszenie: ZgloszenieCreate, session: Session = Depends(get_session)):
+    nowe = Zgloszenie.model_validate(zgloszenie)
+    session.add(nowe)
+    session.commit()
+    session.refresh(nowe)
+    return nowe
+
+@app.get("/zgloszenia", response_model=list[Zgloszenie])
+def pobierz_zgloszenia(
+    _: User = Depends(require_role("admin")),
+    session: Session = Depends(get_session),
+):
+    return session.exec(select(Zgloszenie)).all()
 
