@@ -34,7 +34,7 @@ export class FormularzComponent {
           }, 1500);
         },
         error: () => {
-          alert('Nie udało się wysłać zgłoszenia. Upewnij się, że wszystkie pola są poprawnie wypełnione.');
+          alert('Upewnij się, że wszystkie pola są poprawnie wypełnione.');
         },
       });
   }
